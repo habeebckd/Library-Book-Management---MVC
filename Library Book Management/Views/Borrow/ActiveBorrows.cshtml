@@ -1,0 +1,21 @@
+﻿@model IEnumerable<Library_Book_Management.Models.BorrowRecord>
+<h2>Active Borrowings</h2>
+<table class="table">
+    <thead><tr><th>User</th><th>Book</th><th>BorrowDate</th><th>Action</th></tr></thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.User?.UserName</td>
+                <td>@r.Book?.Title</td>
+                <td>@r.BorrowDate.ToLocalTime().ToString("g")</td>
+                <td>
+                    <form asp-action="Return" method="post">
+                        <input type="hidden" name="borrowRecordId" value="@r.Id" />
+                        <button class="btn btn-sm btn-success" type="submit">Return</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
