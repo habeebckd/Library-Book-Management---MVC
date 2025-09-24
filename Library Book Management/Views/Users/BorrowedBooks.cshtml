@@ -1,18 +1,21 @@
 ﻿@model IEnumerable<Library_Book_Management.Models.BorrowRecord>
 <h2>Borrowed Books</h2>
-@if (!Model.Any())
-{
-    <p>No borrow records.</p>
-}
-<table class="table">
-    <thead><tr><th>Book</th><th>Borrowed On</th><th>Returned On</th></tr></thead>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Borrowed On</th>
+            <th>Returned On</th>
+        </tr>
+    </thead>
     <tbody>
-        @foreach (var r in Model)
+        @foreach (var br in Model)
         {
             <tr>
-                <td>@r.Book?.Title</td>
-                <td>@r.BorrowDate.ToLocalTime().ToString("g")</td>
-                <td>@(r.ReturnDate.HasValue? r.ReturnDate.Value.ToLocalTime().ToString("g") : "-")</td>
+                <td>@br.Book.Title</td>
+                <td>@br.BorrowDate.ToShortDateString()</td>
+                <td>@(br.ReturnDate.HasValue? br.ReturnDate.Value.ToShortDateString() : "-")</td>
             </tr>
         }
     </tbody>

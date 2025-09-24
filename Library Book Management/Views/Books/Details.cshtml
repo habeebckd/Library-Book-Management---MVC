@@ -1,0 +1,10 @@
+﻿@model Library_Book_Management.Models.Book
+
+<h2>Book Details</h2>
+
+<p><strong>Title:</strong> @Model.Title</p>
+<p><strong>Author:</strong> @Model.Author</p>
+<p><strong>ISBN:</strong> @Model.ISBN</p>
+<p><strong>Available:</strong> @(Model.IsAvailable ? "Yes" : "No")</p>
+
+<a asp-action="Index" class="btn btn-primary">Back to List</a>

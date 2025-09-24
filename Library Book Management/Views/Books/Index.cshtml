@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Library_Book_Management.Models.Book>
+﻿@* @model IEnumerable<Library_Book_Management.Models.Book>
 @{
     ViewData["Title"] = "Books";
 }
@@ -33,6 +33,50 @@
                     <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@b.Id">Details</a>
                     <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@b.Id">Edit</a>
                     <form asp-action="Delete" asp-route-id="@b.Id" method="post" style="display:inline"
+                          onsubmit="return confirm('Are you sure you want to delete this book?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table> *@
+
+
+@model IEnumerable<Library_Book_Management.Models.Book>
+@{
+    ViewData["Title"] = "Books";
+}
+
+<h2>Books</h2>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Add New Book</a>
+    <a class="btn btn-info" asp-action="Available">Available Books</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Available</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.ISBN</td>
+                <td>@(book.IsAvailable ? "Yes" : "No")</td>
+                <td>
+                    <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@book.Id">Details</a>
+                    <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@book.Id">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@book.Id" method="post" style="display:inline"
                           onsubmit="return confirm('Are you sure you want to delete this book?');">
                         <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                     </form>

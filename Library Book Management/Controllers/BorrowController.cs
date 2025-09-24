@@ -1,4 +1,5 @@
-﻿using Library_Book_Management.Services.Interfaces;
+﻿using Library_Book_Management.Models;
+using Library_Book_Management.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -17,39 +18,54 @@ namespace Library_Book_Management.Controllers
             _borrowService = borrowService;
         }
 
+        // GET: Borrow a book
         public async Task<IActionResult> Borrow()
         {
             var books = await _bookService.GetAvailableAsync();
             var users = await _userService.GetAllAsync();
+
             ViewBag.Books = new SelectList(books, "Id", "Title");
             ViewBag.Users = new SelectList(users, "Id", "UserName");
-            return View();
+
+            return View(new BorrowRecord()); // ✅ pass empty model
         }
 
+        // POST: Borrow a book
         [HttpPost]
-        public async Task<IActionResult> Borrow(int bookId, int userId)
+        public async Task<IActionResult> Borrow(BorrowRecord model)
         {
-            var result = await _borrowService.BorrowBookAsync(bookId, userId);
-            if (!result.success)
+            if (!ModelState.IsValid)
             {
-                TempData["Error"] = result.message;
+                var books = await _bookService.GetAvailableAsync();
+                var users = await _userService.GetAllAsync();
+                ViewBag.Books = new SelectList(books, "Id", "Title");
+                ViewBag.Users = new SelectList(users, "Id", "UserName");
+
+                return View(model);
             }
-            else TempData["Success"] = result.message;
-            return RedirectToAction("Borrow");
+
+            var result = await _borrowService.BorrowBookAsync(model.BookId, model.UserId);
+            TempData[result.success ? "Success" : "Error"] = result.message;
+
+            return RedirectToAction(nameof(Borrow));
         }
 
+        // POST: Return a book
         [HttpPost]
         public async Task<IActionResult> Return(int borrowRecordId)
         {
             var result = await _borrowService.ReturnBookAsync(borrowRecordId);
             TempData[result.success ? "Success" : "Error"] = result.message;
-            return RedirectToAction("ActiveBorrows");
+            return RedirectToAction(nameof(ActiveBorrows));
         }
 
+        // GET: List of currently borrowed books
         public async Task<IActionResult> ActiveBorrows()
         {
             var active = await _borrowService.GetActiveBorrowsAsync();
             return View(active);
         }
+
+
     }
 }

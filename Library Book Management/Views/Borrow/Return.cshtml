@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Return Book";
+}
+
+<h2>Return a Book</h2>
+
+<form asp-action="Return" method="post">
+    <div class="form-group">
+        <label>Borrowed Book</label>
+        <select class="form-control" name="borrowRecordId" asp-items="ViewBag.Borrowed"></select>
+    </div>
+    <button type="submit" class="btn btn-warning">Return</button>
+</form>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
